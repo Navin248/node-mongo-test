@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Person List</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+
+<body>
+    <div class="container mt-5">
+        <h1>Person List</h1>
+        <a href="/person/create" class="btn btn-primary mb-3">Add Person</a>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Gender</th>
+                    <th>Mobile</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% people.forEach(person=> { %>
+                    <tr>
+                        <td>
+                            <%= person.name %>
+                        </td>
+                        <td>
+                            <%= person.age %>
+                        </td>
+                        <td>
+                            <%= person.gender %>
+                        </td>
+                        <td>
+                            <%= person.mobile %>
+                        </td>
+                        <td>
+                            <a href="/person/edit/<%= person._id %>" class="btn btn-warning btn-sm">Edit</a>
+                            <a href="/person/delete/<%= person._id %>" class="btn btn-danger btn-sm">Delete</a>
+                        </td>
+                    </tr>
+                    <% }) %>
+            </tbody>
+        </table>
+    </div>
+</body>
+
+</html>
